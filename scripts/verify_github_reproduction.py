@@ -11,7 +11,14 @@ def main():
   with (OUT/'logs'/name).open('w',encoding='utf-8') as log:
    result=subprocess.run([str(a) for a in args],cwd=cwd,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=timeout)
   if result.returncode:raise RuntimeError('Remote reproduction command failed; see '+name)
- subprocess.run(['gh','repo','clone',REPO,str(clone)],env=env,check=True)
+ for attempt in range(3):
+  result=subprocess.run(['git','-c','http.sslBackend=openssl','-c','http.version=HTTP/1.1','-c','http.lowSpeedLimit=1000','-c','http.lowSpeedTime=20','clone','https://github.com/'+REPO+'.git',str(clone)],env=env)
+  if result.returncode==0:break
+  if clone.exists():
+   if not clone.resolve().is_relative_to(destination.resolve()):raise RuntimeError('Clone cleanup boundary mismatch')
+   shutil.rmtree(clone)
+  time.sleep(2)
+ else:raise RuntimeError('GitHub clone failed after three HTTPS attempts')
  initial_sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=clone,text=True).strip()
  run([sys.executable,'-m','venv','.venv'],'remote_venv.log')
  py=clone/'.venv/Scripts/python.exe' if os.name=='nt' else clone/'.venv/bin/python'

@@ -23,3 +23,7 @@ GitHub目标HanZhaojin111/Hybrid-NSGA-II-UAV；本地原工程无Git历史，独
 README.md / README_CN.md；claim_evidence.csv；figure_index.csv；docs/PAPER_ASSET_INDEX.md；ALGORITHM_SOURCE_INDEX.md；RESULTS_INDEX.md；REPRODUCIBILITY.md；DATA_AVAILABILITY.md；references.bib / REFERENCE_VERIFICATION.md；CITATION_STATUS.md。后续写作须在这些实际证据上进行，不补造原创性、发表状态或定量结论。
 
 轻量验证：python -m scripts.research_smoke；核心测试见README。完整数据：python -m scripts.restore_research_data；随后--verify-only。正式重建命令只在复现clone运行，不能覆盖受保护原始档案。辅助Web仍可按原scripts/start_demo.ps1运行，本轮未修改其源码或功能。
+
+## 实际发布与独立复现已完成
+
+推荐Release：https://github.com/HanZhaojin111/Hybrid-NSGA-II-UAV/releases/tag/v5.0.1；v5.0.1发布提交：0d17001ee82cbaf0d1d9eba495a726244b26808e。v5.0.0保留并标注元数据XML问题，未移动标签；研究核心2.0.0、Web5.0.0不变。修订CI成功：https://github.com/HanZhaojin111/Hybrid-NSGA-II-UAV/actions/runs/49112150291。实际GitHub独立clone完成新venv安装、81项核心/档案测试、6项前端测试、五算法smoke、6335文件下载校验、统计读取、官方图件重建、独立8003服务/浏览器及全部Release附件下载SHA/CRC。当前main另含发布后证据记录，最新SHA以git rev-parse HEAD/本地publication_state.json为准。原始6551文件及337检查点均无变化。作者/CITATION及公开授权/许可证仍待用户确认。

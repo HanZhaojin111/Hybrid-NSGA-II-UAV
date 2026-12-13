@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "selected_git_files": 325,
+  "estimated_git_content_bytes": 35135902,
+  "data_files": 6335,
+  "data_bytes": 373038051,
+  "metadata_transformations": 26,
+  "assets": [
+    {
+      "name": "Hybrid-NSGA-II-UAV-research-data-v5.0.1.zip",
+      "bytes": 84081920,
+      "sha256": "01a5aa1b0edda615c8eca885bb296019bbc27125d58a4878d6249936200c0e61"
+    },
+    {
+      "name": "Hybrid-NSGA-II-UAV-research-source-v5.0.1.zip",
+      "bytes": 13791598,
+      "sha256": "4accc456e4c2df62a6a355735170217037f7cfcf3bc2a2092038e727e3201d55"
+    },
+    {
+      "name": "Hybrid-NSGA-II-UAV-supplementary-web-v5.0.1.zip",
+      "bytes": 61616882,
+      "sha256": "d70d38e8d60c8c50123ec0cd4c57dda7d0492a38b7892a8d12fb7c02fb126974"
+    },
+    {
+      "name": "Hybrid-NSGA-II-UAV-historical-code-v5.0.1.zip",
+      "bytes": 614254,
+      "sha256": "12265962f47e5cf9a79816aa40eed2eaa5f7eb9484fcf714b2da71432899722c"
+    },
+    {
+      "name": "research_statistics_summary.json",
+      "bytes": 138007,
+      "sha256": "b47cc36fd02e0bda0b50b3b7f1b52fa594bbdcea6d47cd0d6cc16401a65fee3e"
+    },
+    {
+      "name": "RESEARCH_DATA_MANIFEST.json",
+      "bytes": 3001424,
+      "sha256": "60e8e3a08bd3901411e53b5073474dad2a48c277f4398341b1adcda30bc2e4ba"
+    }
+  ],
+  "legacy_zip_policy": "Retained locally, unchanged; withheld from upload due to private metadata",
+  "history_policy": "New repository, no inherited Git history; complete initial commit blob scan required before push"
+}

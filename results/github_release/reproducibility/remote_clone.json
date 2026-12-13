@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "clone_url": "https://github.com/HanZhaojin111/Hybrid-NSGA-II-UAV.git",
+  "clone_directory": "github_remote_verify/1797166895750715300/Hybrid-NSGA-II-UAV",
+  "tested_commit": "0d17001ee82cbaf0d1d9eba495a726244b26808e",
+  "isolated_venv": true,
+  "original_vendor_used": false,
+  "core_archive_tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "81",
+    "time": "48.200",
+    "timestamp": "2026-12-13T21:05:37.540250+08:00",
+    "hostname": "REDACTED_HOST"
+  },
+  "frontend_tests": 6,
+  "five_methods_genuine": true,
+  "independently_feasible_solutions": true,
+  "real_pareto_png_pdf": true,
+  "formal_data_restored": true,
+  "formal_statistics_read": true,
+  "original_figure_script_regenerated": true,
+  "web_startup_port": 8003,
+  "web_offline_browser_passed": true,
+  "readme_images": 5,
+  "all_release_assets_downloaded_and_hashed": true,
+  "frozen_sources": 19,
+  "full_2417_jobs_reexecuted": false
+}
