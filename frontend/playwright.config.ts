@@ -1,0 +1,3 @@
+import {defineConfig} from '@playwright/test';
+const destination=process.env.AEROOPT_TEST_OUT||'../results/phase4/tests';
+export default defineConfig({testDir:'./e2e',timeout:90000,expect:{timeout:20000},workers:1,retries:0,reporter:[['list'],['json',{outputFile:destination+'/browser.json'}],['html',{outputFolder:destination+'/playwright-report',open:'never'}]],use:{baseURL:'http://127.0.0.1:8000',viewport:process.env.AEROOPT_TEST_OUT?{width:1920,height:1080}:{width:1440,height:900},headless:true,trace:'retain-on-failure',screenshot:'only-on-failure',launchOptions:{args:['--enable-unsafe-swiftshader']}},outputDir:destination+'/browser-artifacts'});

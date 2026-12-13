@@ -1,0 +1,5 @@
+import React from 'react';
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+import {Panel} from './ui';
+export default function ModelFormula(){const equations=[['多目标优化',String.raw`\min_{\pi,P}\ \mathbf f(P)=(D(P),E(P),R(P))`],['完整距离',String.raw`D(P)=\sum_{i=1}^{m-1}\lVert p_{i+1}-p_i\rVert_2`],['方向性风场能耗',String.raw`E(P)=\frac{1}{3600}\left[\int(P_0+k\lVert\mathbf v_g-\mathbf w(p)\rVert^3)\,dt+c_{turn}\sum_i\theta_i\right]`],['累计代理风险',String.raw`R(P)=\int_P\rho(x,y)\,ds`],['Pareto支配',String.raw`a\prec b\iff(\forall j,\ f_j(a)\le f_j(b))\land(\exists j,\ f_j(a)<f_j(b))`],['物理约束',String.raw`E\le B,\quad\lVert\mathbf v_g-\mathbf w\rVert\le v_{air,max},\quad d(P,\mathcal O)\ge d_{safe}`]];return <Panel title="核心数学模型" subtitle="本地KaTeX · 与冻结评价器一致；二维固定地速教学代理"><div className="two-cols">{equations.map(([label,formula])=><div key={label}><h4>{label}</h4><div style={{overflowX:'auto',padding:'12px 0'}} dangerouslySetInnerHTML={{__html:katex.renderToString(formula,{throwOnError:false,displayMode:true})}}/></div>)}</div><p className="muted">能耗单位Wh、距离m、风险积分m；风险不是事故概率。前沿是有限候选与搜索预算内近似结果。</p></Panel>;}

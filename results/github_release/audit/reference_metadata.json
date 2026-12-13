@@ -1,0 +1,270 @@
+[
+  {
+    "DOI": "10.1109/tssc.1968.300136",
+    "title": [
+      "A Formal Basis for the Heuristic Determination of Minimum Cost Paths"
+    ],
+    "author": [
+      {
+        "given": "Peter",
+        "family": "Hart",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nils",
+        "family": "Nilsson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Bertram",
+        "family": "Raphael",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1968
+        ]
+      ]
+    },
+    "container-title": [
+      "IEEE Transactions on Systems Science and Cybernetics"
+    ],
+    "volume": "4",
+    "issue": "2",
+    "page": "100-107",
+    "URL": "https://doi.org/10.1109/tssc.1968.300136"
+  },
+  {
+    "DOI": "10.1109/4235.996017",
+    "title": [
+      "A fast and elitist multiobjective genetic algorithm: NSGA-II"
+    ],
+    "author": [
+      {
+        "given": "K.",
+        "family": "Deb",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "A.",
+        "family": "Pratap",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "S.",
+        "family": "Agarwal",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "T.",
+        "family": "Meyarivan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2002,
+          4
+        ]
+      ]
+    },
+    "container-title": [
+      "IEEE Transactions on Evolutionary Computation"
+    ],
+    "volume": "6",
+    "issue": "2",
+    "page": "182-197",
+    "URL": "https://doi.org/10.1109/4235.996017"
+  },
+  {
+    "DOI": "10.1109/twc.2019.2902559",
+    "title": [
+      "Energy Minimization for Wireless Communication With Rotary-Wing UAV"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-3670-0434",
+        "authenticated-orcid": false,
+        "given": "Yong",
+        "family": "Zeng",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4854-8839",
+        "authenticated-orcid": false,
+        "given": "Jie",
+        "family": "Xu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8729-8393",
+        "authenticated-orcid": false,
+        "given": "Rui",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          4
+        ]
+      ]
+    },
+    "container-title": [
+      "IEEE Transactions on Wireless Communications"
+    ],
+    "volume": "18",
+    "issue": "4",
+    "page": "2329-2345",
+    "URL": "https://doi.org/10.1109/twc.2019.2902559"
+  },
+  {
+    "DOI": "10.1007/bf01386390",
+    "title": [
+      "A note on two problems in connexion with graphs"
+    ],
+    "author": [
+      {
+        "given": "E. W.",
+        "family": "Dijkstra",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1959,
+          12
+        ]
+      ]
+    },
+    "container-title": [
+      "Numerische Mathematik"
+    ],
+    "volume": "1",
+    "issue": "1",
+    "page": "269-271",
+    "URL": "https://doi.org/10.1007/bf01386390"
+  },
+  {
+    "DOI": "10.1287/opre.6.6.791",
+    "title": [
+      "A Method for Solving Traveling-Salesman Problems"
+    ],
+    "author": [
+      {
+        "given": "G. A.",
+        "family": "Croes",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Exploration and Production Research Division, Shell Development Company, Houston, Texas"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1958,
+          12
+        ]
+      ]
+    },
+    "container-title": [
+      "Operations Research"
+    ],
+    "volume": "6",
+    "issue": "6",
+    "page": "791-812",
+    "URL": "https://doi.org/10.1287/opre.6.6.791"
+  }
+]

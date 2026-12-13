@@ -1,0 +1,14 @@
+"""Offline printable report from one actual validated planning bundle."""
+import html
+
+def render_report(bundle):
+    e,a,j=bundle['environment'],bundle['archive'],bundle['job'];sols=a['pareto_solutions'];rec=a['recommended_solutions']
+    selected=next((s for s in sols if s['solution_id']==bundle.get('selected_solution_id',rec.get('compromise'))),None)
+    esc=lambda v:html.escape(str(v))
+    w=e['map_width']*e['grid_resolution'];h=e['map_height']*e['grid_resolution'];c=e['grid_resolution']
+    cells=''.join(f'<rect x="{x*c-c/2}" y="{y*c-c/2}" width="{c}" height="{c}" fill="#8ba1b4"/>' for y,row in enumerate(e['hard_occupancy']) for x,v in enumerate(row) if v)
+    route=' '.join(f"{p['x_m']},{p['y_m']}" for p in selected['trajectory']) if selected else ''
+    svg=f'<svg viewBox="{-c/2} {-c/2} {w} {h}" role="img" aria-label="真实完整路线"><rect width="{w}" height="{h}" fill="#edf3f8"/><g transform="translate(0,{h-c}) scale(1,-1)">{cells}<polyline points="{route}" stroke="#0084aa" stroke-width="2" fill="none"/></g></svg>'
+    table=''.join('<tr>'+''.join(f'<td>{esc(v)}</td>' for v in [s['solution_id'],s['distance'],s['energy'],s['risk'],s['flight_time'],s['min_clearance'],s['remaining_battery']])+'</tr>' for s in sols)
+    recommendations=''.join(f'<li>{esc(k)}：{esc(v)}</li>' for k,v in rec.items())
+    return f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>AeroOpt AI 规划报告</title><style>body{{max-width:1050px;margin:40px auto;color:#173349;font:14px/1.8 system-ui}}h1{{border-bottom:3px solid #148eaf}}h2{{margin-top:28px}}svg{{max-height:420px;width:100%}}table{{border-collapse:collapse;width:100%;font-size:10px}}td,th{{border:1px solid #ccd8e2;padding:7px;overflow-wrap:anywhere}}code{{overflow-wrap:anywhere}}@media print{{body{{margin:0}}h2{{break-after:avoid}}tr{{break-inside:avoid}}}}</style><h1>AeroOpt AI · 无人机多目标规划报告</h1><p>创建时间：{esc(j.get('created_at','未知'))} · 来源：{esc(a.get('data_source'))} · 算法版本2.0.0</p><h2>地图及有效参数</h2><p>{esc(e['environment_id'])} · {e['map_width']}×{e['map_height']}格 · {c}m/格 · {len(e['targets'])}任务 · 电池{e['battery_capacity']}Wh · 安全距离{e['safety_distance']}m</p><code>{esc(j.get('request',{}))}</code><h2>目标与约束</h2><p>最小化距离m、空间风场及转弯能耗Wh、沿轨迹风险积分m；验证任务、闭环、连续碰撞、安全间距、空速及电池。风险不是事故概率。</p><h2>四种推荐</h2><ul>{recommendations}</ul><h2>选中方案完整路线</h2>{svg}<p>访问顺序：{esc(selected['visit_order'] if selected else [])}</p><h2>实际前沿目标与详细指标</h2><p>下表每行是一条实际方案，不绘制拟合前沿。</p><table><thead><tr><th>solution_id</th><th>距离m</th><th>能耗Wh</th><th>风险积分m</th><th>时间s</th><th>间距m</th><th>剩余Wh</th></tr></thead><tbody>{table}</tbody></table><h2>可行性与耗时</h2><p>{esc(selected['feasibility_checks'] if selected else a.get('error_message'))}</p><p>实际计算/导入复核耗时：{esc(a.get('execution_time'))}s · {esc(a.get('timings',{}))}</p><h2>模型假设与局限</h2><p>二维固定高度、固定地速教学代理模型；有限候选近似前沿，未经实机标定。非真实三维自主飞行，不属于正式实验统计。可用浏览器打印为PDF；完整原始数据另行导出JSON。</p></html>'''

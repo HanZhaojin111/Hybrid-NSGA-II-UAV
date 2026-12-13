@@ -1,0 +1,7 @@
+* -text
+*.png binary
+*.pdf binary
+*.npz binary
+*.gz binary
+*.zip binary
+*.webm binary

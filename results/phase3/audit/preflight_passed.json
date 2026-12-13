@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "core_tests": true,
+  "physics_and_exact": true,
+  "phase2_paths_rechecked": true
+}

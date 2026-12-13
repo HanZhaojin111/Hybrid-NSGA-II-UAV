@@ -1,0 +1,37 @@
+{
+  "budget": 400,
+  "population": 32,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "environment_seed": 41,
+  "weights": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.15,
+      0.85,
+      0.0
+    ],
+    [
+      0.15,
+      0.0,
+      0.85
+    ],
+    [
+      0.34,
+      0.33,
+      0.33
+    ]
+  ],
+  "crossover": 0.9,
+  "mutation": 0.2,
+  "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "note": "Preliminary budget; no claim of ranking significance"
+}

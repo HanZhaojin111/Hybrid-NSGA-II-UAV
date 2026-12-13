@@ -1,0 +1,13 @@
+
+> aeroopt-web@5.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <PROJECT_ROOT>/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  16:30:52
+   Duration  1.17s (import 69%, transform 13%, tests 12%, worker 5%)
+

@@ -1,0 +1,53 @@
+{
+  "version": "2.0.0",
+  "budget": 4000,
+  "population": 64,
+  "heuristic_ratio": 0.4,
+  "local_frequency": 0.1,
+  "candidate_weights": 4,
+  "mutation_probability": 0.2,
+  "crossover_probability": 0.9,
+  "flags": [
+    1,
+    1,
+    1
+  ],
+  "budget_utilities": {
+    "400": 0.018684043755209434,
+    "1000": 0.39632420284448716,
+    "2000": 0.45373056643092813,
+    "4000": 0.6073421727720597
+  },
+  "tuning_only": true,
+  "M3": {
+    "mutation_probability": 0.4,
+    "crossover_probability": 0.7,
+    "weighted_seeded": true
+  },
+  "M4": {
+    "mutation_probability": 0.4,
+    "crossover_probability": 0.9
+  },
+  "shared_mutation_probability": 0.4,
+  "shared_crossover_probability": 0.9,
+  "ablation_utilities": {
+    "A0": 0.45720799583065785,
+    "A1": 0.49298585145020174,
+    "A2": 0.47501142650952477,
+    "A3": 0.5333326861026887,
+    "A4": 0.4943834234452327,
+    "A5": 0.5498314435593432,
+    "A6": 0.5228512634706788,
+    "A7": 0.5515133882786449
+  },
+  "selected_ablation": "A7",
+  "M3_revision": "nn-seeded-v2, 20% nearest-neighbor orders, remaining random; retuned on map71 only after debug baseline audit; shared budget/population unchanged",
+  "date_frozen": "2026-12-12",
+  "budget_utilities_after_M3_seeded_revision": {
+    "400": 0.04320821241302583,
+    "1000": 0.3734894044382487,
+    "2000": 0.5090970628438182,
+    "4000": 0.5495239393488788
+  },
+  "common_parameters_frozen_before_M3_revision": true
+}

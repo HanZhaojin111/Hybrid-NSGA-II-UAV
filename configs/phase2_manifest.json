@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "created": "2026-12-12",
+  "tuning_map_seeds": [
+    71
+  ],
+  "tuning_optimizer_seeds": [
+    20
+  ],
+  "ablation_map_seeds": [
+    83
+  ],
+  "debug_optimizer_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "validation_map_seed": 89,
+  "formal_map_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+  ],
+  "formal_optimizer_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009
+  ],
+  "workers": 4,
+  "accuracy_step_m": 5.0,
+  "budget_grid": [
+    400,
+    1000,
+    2000,
+    4000
+  ],
+  "population_grid": [
+    32,
+    64,
+    100
+  ],
+  "hypervolume_reference": [
+    1.1,
+    1.1,
+    1.1
+  ],
+  "logical_cache_policy": "All requests including cache hits consume budget",
+  "selection_rule": "maximize mean(HV/1.331 - IGD), then choose smallest budget within 0.05 utility of best; accuracy selection by independent integration audit"
+}

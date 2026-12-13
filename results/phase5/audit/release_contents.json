@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "source_frozen_research_files_verified": 6450,
+  "zip_crc_passed": true,
+  "demonstration_sha256": "b6bc24bc36c047258df6ac6d6d68332596e31abbeb459cb4165ff73ef83d2a7b",
+  "research_source_sha256": "16276efed06ed1ba6d3bef09f3e06f435f987aa232a3981f8d759b2695714f5e",
+  "sha256_file": "release/SHA256SUMS.txt"
+}
