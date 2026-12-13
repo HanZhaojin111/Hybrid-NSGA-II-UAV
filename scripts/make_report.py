@@ -46,7 +46,7 @@ pytest：19通过、0失败、0跳过（results/logs/pytest.xml）。保存的 {
 ## 复现与接管
 
 ```powershell
-cd '<PROJECT_ROOT>'
+cd 'PROJECT_ROOT'
 python -m pip install -r requirements.txt
 python -m pytest -q --junitxml=results/logs/pytest.xml
 python -m scripts.run_phase1 --budget 400 --population 32

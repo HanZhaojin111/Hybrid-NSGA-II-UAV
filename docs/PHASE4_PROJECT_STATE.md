@@ -5,7 +5,7 @@
 ## 启动与验证
 
 ```powershell
-cd '<PROJECT_ROOT>'
+cd 'PROJECT_ROOT'
 powershell -ExecutionPolicy Bypass -File scripts/start_web.ps1
 # 开发模式，先停止已有服务
 powershell -ExecutionPolicy Bypass -File scripts/stop_web.ps1

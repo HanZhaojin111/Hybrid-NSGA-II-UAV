@@ -5,7 +5,7 @@
 当前机器依赖和生产构建已经实际安装、执行，直接启动：
 
 ```powershell
-cd '<PROJECT_ROOT>'
+cd 'PROJECT_ROOT'
 powershell -ExecutionPolicy Bypass -File scripts/start_web.ps1
 ```
 

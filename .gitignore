@@ -21,7 +21,8 @@ data/downloads/
 results/web_runs/
 results/github_release/release_assets/
 results/github_release/logs/
-results/github_release/reproducibility/
+results/github_release/reproducibility/*
+!results/github_release/reproducibility/environment.json
 results/reproduction_smoke/
 results/ci/
 results/raw_data/

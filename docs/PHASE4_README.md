@@ -5,7 +5,7 @@
 ## 一键打开
 
 ```powershell
-cd '<PROJECT_ROOT>'
+cd 'PROJECT_ROOT'
 powershell -ExecutionPolicy Bypass -File scripts/start_web.ps1
 ```
 

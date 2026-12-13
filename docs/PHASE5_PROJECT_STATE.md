@@ -1,6 +1,6 @@
 # AeroOpt AI Phase 5 — 最终软件接管入口
 
-2026-12-13。Web版本5.0.0；科研核心2.0.0 / M3 nn-seeded-v2。工程仍为<PROJECT_ROOT>。网站http://127.0.0.1:8000，API/api/docs，只绑定本机，无公网发布。
+2026-12-13。Web版本5.0.0；科研核心2.0.0 / M3 nn-seeded-v2。工程仍为PROJECT_ROOT。网站http://127.0.0.1:8000，API/api/docs，只绑定本机，无公网发布。
 
 ## 当前成果
 

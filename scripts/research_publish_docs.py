@@ -41,6 +41,12 @@ def main():
                     except (ValueError,TypeError):continue
                     if not math.isfinite(number):continue
                     claim(f"{table.stem}_{index}_{key}",f"Official table row {index}, {key}; context: "+'; '.join(f'{k}={v}' for k,v in row.items() if k in ['environment','method','combination','tasks','metric','comparison','scope']),key,value,method=row.get('method',row.get('combination','all')),source=table.relative_to(ROOT).as_posix(),stat='Use the column definition and experiment-specific protocol; not every cell is a hypothesis test',figure=table.stem,scope='The exact row and stage; scalability uses 1000 evaluations, main study 4000')
+    for c in claims:
+        n=c['source_file']
+        if 'Table08_' in n:c['experiment_id']='scalability'
+        elif 'Table09_' in n:c['experiment_id']='robustness'
+        elif 'Table07_' in n or 'Supplement_' in n:c['experiment_id']='ablation'
+        elif c['claim_id'].startswith('COUNT_'):c['experiment_id']='Phase3 campaign'
     with (ROOT/'claim_evidence.csv').open('w',encoding='utf-8',newline='') as f:w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(claims)
     results_table='\n'.join(result_rows);environment_table='\n'.join(env_rows)
     formula=r'''$$
@@ -196,7 +202,7 @@ The historical approximately 30.98× engineering speedup is only a fixed-chromos
 
 ## 14. Citation
 
-Cite the repository title, URL and version/tag, not a nonexistent journal paper or DOI: {URL}, v5.0.0. Team authorship is explicitly not yet confirmed; no author-bearing CITATION.cff is fabricated. [Citation status](docs/CITATION_STATUS.md). No open-source licence has been selected; this private deposit does not grant a licence.
+Cite the repository title, URL and version/tag, not a nonexistent journal paper or DOI: {URL}, v5.0.1. Team authorship is explicitly not yet confirmed; no author-bearing CITATION.cff is fabricated. [Citation status](docs/CITATION_STATUS.md). No open-source licence has been selected; this private deposit does not grant a licence.
 ''')
     write('README_CN.md',f'''# {CN}
 
@@ -289,7 +295,7 @@ Python3.13为已验证环境；研究核心不需要Node，辅助前端构建需
 
 ## 14. 引用与授权
 
-当前仅引用代码仓库题名、URL及版本：{URL}，v5.0.0；不提供虚假论文DOI或期刊信息。作者顺序经用户确认尚未确定，暂不伪造CITATION.cff，见[Citation状态](docs/CITATION_STATUS.md)。默认私有，未选择开源许可证；私有上传不构成开源授权。
+当前仅引用代码仓库题名、URL及版本：{URL}，v5.0.1；不提供虚假论文DOI或期刊信息。作者顺序经用户确认尚未确定，暂不伪造CITATION.cff，见[Citation状态](docs/CITATION_STATUS.md)。默认私有，未选择开源许可证；私有上传不构成开源授权。
 ''')
     write('docs/CITATION_STATUS.md','''# Citation and authorship status
 
@@ -297,7 +303,7 @@ The user explicitly confirmed on 2026-12-13 that the project author list/order i
 ''')
     write('CHANGELOG.md','''# Research repository changelog
 
-## Research deposit v5.0.0 — 2026-12-13
+## Research deposit v5.0.1 — 2026-12-13
 
 - Adopt the provisional academic title and Hybrid A*–NSGA-II method name.
 - Preserve the frozen 2.0.0 numerical core, parameters and all adverse results.
@@ -380,9 +386,9 @@ After restoring data and installing both dependency locks, run npm ci and npm ru
 ''')
     write('docs/DATA_AVAILABILITY.md',f'''# Data availability
 
-Repository: {URL}, private by explicit default. The manuscript is in preparation; there is no dataset DOI or public licence. Authorized readers can access the v5.0.0 Release.
+Repository: {URL}, private by explicit default. The manuscript is in preparation; there is no dataset DOI or public licence. Authorized readers can access the v5.0.1 Release.
 
-Ordinary Git contains the frozen core, stable supplementary sources, settings, baseline datasets, formal figures/PDFs/tables and statistical summaries. The companion `Hybrid-NSGA-II-UAV-research-data-v5.0.0.zip` contains full per-job/map/library evidence, hierarchical map views, independent route audits and historical Phase1/2 outcomes, including all337 checkpoint payloads. Each file has path, byte size, SHA256, original SHA256 where relevant, stage, purpose and publication treatment in data/RESEARCH_DATA_MANIFEST.json. Download, archive hash and restore directory are specified there; no LFS or paid external storage is used.
+Ordinary Git contains the frozen core, stable supplementary sources, settings, baseline datasets, formal figures/PDFs/tables and statistical summaries. The companion `Hybrid-NSGA-II-UAV-research-data-v5.0.1.zip` contains full per-job/map/library evidence, hierarchical map views, independent route audits and historical Phase1/2 outcomes, including all337 checkpoint payloads. Each file has path, byte size, SHA256, original SHA256 where relevant, stage, purpose and publication treatment in data/RESEARCH_DATA_MANIFEST.json. Download, archive hash and restore directory are specified there; no LFS or paid external storage is used.
 
 ```bash
 python -m scripts.restore_research_data

@@ -67,7 +67,7 @@ Windows本机回环，Chromium headless，1440×900，20次健康请求：中位
 ## 启动与验证
 
 ```powershell
-cd '<PROJECT_ROOT>'
+cd 'PROJECT_ROOT'
 powershell -ExecutionPolicy Bypass -File scripts/start_web.ps1
 # 开发模式，先停止已有服务
 powershell -ExecutionPolicy Bypass -File scripts/stop_web.ps1
@@ -107,7 +107,7 @@ Phase5优先提升三维视觉与高级镜头、增加普通仿真环境变化�
 ## 一键打开
 
 ```powershell
-cd '<PROJECT_ROOT>'
+cd 'PROJECT_ROOT'
 powershell -ExecutionPolicy Bypass -File scripts/start_web.ps1
 ```
 

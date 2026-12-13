@@ -150,4 +150,4 @@ See [verified bibliography](references.bib) and [metadata verification](docs/REF
 
 ## 14. Citation
 
-Cite the repository title, URL and version/tag, not a nonexistent journal paper or DOI: https://github.com/HanZhaojin111/Hybrid-NSGA-II-UAV, v5.0.0. Team authorship is explicitly not yet confirmed; no author-bearing CITATION.cff is fabricated. [Citation status](docs/CITATION_STATUS.md). No open-source licence has been selected; this private deposit does not grant a licence.
+Cite the repository title, URL and version/tag, not a nonexistent journal paper or DOI: https://github.com/HanZhaojin111/Hybrid-NSGA-II-UAV, v5.0.1. Team authorship is explicitly not yet confirmed; no author-bearing CITATION.cff is fabricated. [Citation status](docs/CITATION_STATUS.md). No open-source licence has been selected; this private deposit does not grant a licence.

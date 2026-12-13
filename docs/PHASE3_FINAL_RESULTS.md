@@ -98,7 +98,7 @@ M1使用自己的Dijkstra局部路径，不能把其占位候选编号误解为�
 ## 接管与命令
 
 ```powershell
-cd '<PROJECT_ROOT>'
+cd 'PROJECT_ROOT'
 python -m pip install -r requirements-phase3.txt
 powershell -ExecutionPolicy Bypass -File scripts/run_all_phase3.ps1 -Workers 16
 python -m scripts.run_phase3 status

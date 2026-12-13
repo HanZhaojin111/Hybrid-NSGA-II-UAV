@@ -1,6 +1,6 @@
 # Research repository changelog
 
-## Research deposit v5.0.0 — 2026-12-13
+## Research deposit v5.0.1 — 2026-12-13
 
 - Adopt the provisional academic title and Hybrid A*–NSGA-II method name.
 - Preserve the frozen 2.0.0 numerical core, parameters and all adverse results.

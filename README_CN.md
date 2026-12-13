@@ -131,4 +131,4 @@ See [verified bibliography](references.bib) and [metadata verification](docs/REF
 
 ## 14. 引用与授权
 
-当前仅引用代码仓库题名、URL及版本：https://github.com/HanZhaojin111/Hybrid-NSGA-II-UAV，v5.0.0；不提供虚假论文DOI或期刊信息。作者顺序经用户确认尚未确定，暂不伪造CITATION.cff，见[Citation状态](docs/CITATION_STATUS.md)。默认私有，未选择开源许可证；私有上传不构成开源授权。
+当前仅引用代码仓库题名、URL及版本：https://github.com/HanZhaojin111/Hybrid-NSGA-II-UAV，v5.0.1；不提供虚假论文DOI或期刊信息。作者顺序经用户确认尚未确定，暂不伪造CITATION.cff，见[Citation状态](docs/CITATION_STATUS.md)。默认私有，未选择开源许可证；私有上传不构成开源授权。

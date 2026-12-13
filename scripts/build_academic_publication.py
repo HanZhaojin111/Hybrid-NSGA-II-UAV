@@ -18,11 +18,11 @@ USER=re.compile(r'(?i)\b[A-Z]:[\\/](?:Users|Documents and Settings)[\\/][^\\/\s\
 ROOT_FORMS=[str(ROOT),str(ROOT).replace('\\','/'),str(ROOT).replace('\\','\\\\')]
 def sensitive(text):return any(x in text for x in ROOT_FORMS) or bool(HOST.search(text) or USER.search(text))
 def clean_text(text):
- for prefix in sorted(ROOT_FORMS,key=len,reverse=True):text=text.replace(prefix,'<PROJECT_ROOT>')
- text=HOST.sub('<REDACTED_HOST>',text);text=USER.sub('<USER_DIRECTORY>',text)
+ for prefix in sorted(ROOT_FORMS,key=len,reverse=True):text=text.replace(prefix,'PROJECT_ROOT')
+ text=HOST.sub('REDACTED_HOST',text);text=USER.sub('USER_DIRECTORY',text)
  # Known machine identity in a case-insensitive JSON/XML metadata field.
- text=re.sub(r'(?i)("hostname"\s*:\s*")[^"]+("|$)',r'\1<REDACTED_HOST>\2',text)
- text=re.sub(r'(?i)(hostname=")[^"]+(")',r'\1<REDACTED_HOST>\2',text)
+ text=re.sub(r'(?i)("hostname"\s*:\s*")[^"]+("|$)',r'\1REDACTED_HOST\2',text)
+ text=re.sub(r'(?i)(hostname=")[^"]+(")',r'\1REDACTED_HOST\2',text)
  return text
 def treatment(relative,content):
  raw=content
@@ -39,6 +39,9 @@ def treatment(relative,content):
    text=content.decode('utf-16') if content.startswith((b'\xff\xfe',b'\xfe\xff')) else content.decode('gb18030')
   if SECRET.search(text.encode('utf-8')):raise ValueError('Credential candidate in decoded metadata: '+relative)
   if sensitive(text):content=clean_text(text).encode('utf-8')
+ if Path(relative).suffix.lower()=='.xml':
+  import xml.etree.ElementTree as ET
+  ET.fromstring(content)
  return content,'metadata_deidentified' if content!=raw else 'unchanged'
 def source_files():
  for folder in ['backend','configs','datasets','scripts','tests','frontend/src','frontend/e2e','docs']:
@@ -69,7 +72,7 @@ def main():
  for rel in ['results/phase5/tests/python.xml','results/phase5/tests/browser.json','results/phase5/audit/integrity.json','results/phase5/audit/release_contents.json','results/phase5/logs/frontend-unit-final.log','results/github_release/audit/reference_metadata.json','results/github_release/reproducibility/environment.json','results/github_release/audit/action_pins.json']:
   p=ROOT/rel
   if p.exists():publish(p)
- data_name='Hybrid-NSGA-II-UAV-research-data-v5.0.0.zip';data_zip=ASSETS/data_name
+ data_name='Hybrid-NSGA-II-UAV-research-data-v5.0.1.zip';data_zip=ASSETS/data_name
  with zipfile.ZipFile(data_zip,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
   for folder in ['results/raw_data','results/figures','results/tables','results/phase2','results/phase3']:
    for p in sorted((ROOT/folder).rglob('*')):
@@ -81,13 +84,13 @@ def main():
     if rel.startswith('results/phase3/raw_data/') and content!=original:raise ValueError('Raw formal evidence must be byte-identical: '+rel)
     z.writestr(rel,content);data_records.append(dict(path=rel,bytes=len(content),sha256=sha(content),original_sha256=sha(original),treatment=mode,stage='Phase3' if '/phase3/' in rel else 'Phase2' if '/phase2/' in rel else 'Phase1',purpose='per-job/map/candidate/analysis/historical evidence; restore to this repository-relative path'))
     if mode!='unchanged':transforms.append(dict(path=rel,kind=mode,original_sha256=sha(original),published_sha256=sha(content)))
- manifest=dict(version=1,repository='HanZhaojin111/Hybrid-NSGA-II-UAV',tag='v5.0.0',asset=data_name,archive_bytes=data_zip.stat().st_size,archive_sha256=sha(data_zip.read_bytes()),storage_url='https://github.com/HanZhaojin111/Hybrid-NSGA-II-UAV/releases/tag/v5.0.0',download='gh release download v5.0.0 --repo HanZhaojin111/Hybrid-NSGA-II-UAV --pattern '+data_name,restore='python -m scripts.restore_research_data --archive <downloaded-zip>',files=data_records)
+ manifest=dict(version=1,repository='HanZhaojin111/Hybrid-NSGA-II-UAV',tag='v5.0.1',asset=data_name,archive_bytes=data_zip.stat().st_size,archive_sha256=sha(data_zip.read_bytes()),storage_url='https://github.com/HanZhaojin111/Hybrid-NSGA-II-UAV/releases/tag/v5.0.1',download='gh release download v5.0.1 --repo HanZhaojin111/Hybrid-NSGA-II-UAV --pattern '+data_name,restore='python -m scripts.restore_research_data --archive <downloaded-zip>',files=data_records)
  mp=STAGE/'data/RESEARCH_DATA_MANIFEST.json';mp.parent.mkdir(exist_ok=True);mp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8');git_files[mp.relative_to(STAGE).as_posix()]=sha(mp.read_bytes())
  (ROOT/'data').mkdir(exist_ok=True);shutil.copy2(mp,ROOT/'data/RESEARCH_DATA_MANIFEST.json')
  save('release_manifest/data_manifest.json',manifest)
  # Published historical source snapshots allow inspection of earlier algorithm revisions
  # without duplicating all scientific data or changing the current frozen implementation.
- history=ASSETS/'Hybrid-NSGA-II-UAV-historical-code-v5.0.0.zip';history_records=[]
+ history=ASSETS/'Hybrid-NSGA-II-UAV-historical-code-v5.0.1.zip';history_records=[]
  with zipfile.ZipFile(history,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
   for phase,name in [('phase1','phase1_20261212.zip'),('phase2','phase2_20261212.zip'),('phase3','phase3_20261213.zip'),('phase4','phase4_20261213.zip')]:
    with zipfile.ZipFile(ROOT/'snapshots'/name) as old:
@@ -97,10 +100,10 @@ def main():
      original=old.read(info);content,mode=treatment(rel,original);name2=phase+'/'+rel;z.writestr(name2,content);history_records.append(dict(path=name2,bytes=len(content),sha256=sha(content),original_sha256=sha(original),treatment=mode))
  hist_manifest=STAGE/'data/HISTORICAL_CODE_MANIFEST.json';hist_manifest.write_text(json.dumps(dict(asset=history.name,sha256=sha(history.read_bytes()),files=history_records),indent=2),encoding='utf-8');git_files[hist_manifest.relative_to(STAGE).as_posix()]=sha(hist_manifest.read_bytes())
  transformed=STAGE/'data/PUBLICATION_TREATMENTS.json';transformed.write_text(json.dumps(dict(policy='Local originals remain unchanged. Paths/hostnames only are deidentified in publication copies. Numerical formal raw files and all337 checkpoint payloads remain byte-identical. Legacy ZIPs are not uploaded.',modified=transforms,excluded=['node_modules','.vendor','.venv','local user Web histories','duplicate extracted copies','raw local backup ZIPs','legacy AeroOpt-AI ZIP attachments with local metadata']),ensure_ascii=False,indent=2),encoding='utf-8');git_files[transformed.relative_to(STAGE).as_posix()]=sha(transformed.read_bytes())
- source_zip=ASSETS/'Hybrid-NSGA-II-UAV-research-source-v5.0.0.zip'
+ source_zip=ASSETS/'Hybrid-NSGA-II-UAV-research-source-v5.0.1.zip'
  with zipfile.ZipFile(source_zip,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
   for rel in sorted(git_files):z.write(STAGE/rel,Path('Hybrid-NSGA-II-UAV')/rel)
- auxiliary=ASSETS/'Hybrid-NSGA-II-UAV-supplementary-web-v5.0.0.zip'
+ auxiliary=ASSETS/'Hybrid-NSGA-II-UAV-supplementary-web-v5.0.1.zip'
  with zipfile.ZipFile(auxiliary,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
   for rel in sorted(git_files):z.write(STAGE/rel,Path('Hybrid-NSGA-II-UAV')/rel)
   with zipfile.ZipFile(data_zip) as data:

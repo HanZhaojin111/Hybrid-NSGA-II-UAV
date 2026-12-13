@@ -125,7 +125,7 @@ Mean±样本SD（随机方法n=5），端到端为地图+候选预计算+优化�
 ## 复现
 
 ```powershell
-cd '<PROJECT_ROOT>'
+cd 'PROJECT_ROOT'
 python -m pip install -r requirements-audit.txt
 python -m pytest -q --junitxml=results/phase2/logs/pytest.xml
 python -m scripts.audit_phase2

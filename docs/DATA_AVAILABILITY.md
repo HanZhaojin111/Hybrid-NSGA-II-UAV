@@ -1,8 +1,8 @@
 # Data availability
 
-Repository: https://github.com/HanZhaojin111/Hybrid-NSGA-II-UAV, private by explicit default. The manuscript is in preparation; there is no dataset DOI or public licence. Authorized readers can access the v5.0.0 Release.
+Repository: https://github.com/HanZhaojin111/Hybrid-NSGA-II-UAV, private by explicit default. The manuscript is in preparation; there is no dataset DOI or public licence. Authorized readers can access the v5.0.1 Release.
 
-Ordinary Git contains the frozen core, stable supplementary sources, settings, baseline datasets, formal figures/PDFs/tables and statistical summaries. The companion `Hybrid-NSGA-II-UAV-research-data-v5.0.0.zip` contains full per-job/map/library evidence, hierarchical map views, independent route audits and historical Phase1/2 outcomes, including all337 checkpoint payloads. Each file has path, byte size, SHA256, original SHA256 where relevant, stage, purpose and publication treatment in data/RESEARCH_DATA_MANIFEST.json. Download, archive hash and restore directory are specified there; no LFS or paid external storage is used.
+Ordinary Git contains the frozen core, stable supplementary sources, settings, baseline datasets, formal figures/PDFs/tables and statistical summaries. The companion `Hybrid-NSGA-II-UAV-research-data-v5.0.1.zip` contains full per-job/map/library evidence, hierarchical map views, independent route audits and historical Phase1/2 outcomes, including all337 checkpoint payloads. Each file has path, byte size, SHA256, original SHA256 where relevant, stage, purpose and publication treatment in data/RESEARCH_DATA_MANIFEST.json. Download, archive hash and restore directory are specified there; no LFS or paid external storage is used.
 
 ```bash
 python -m scripts.restore_research_data
