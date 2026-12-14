@@ -1,0 +1,18 @@
+{
+  "release_tag": "v6.0.0",
+  "scope": "Phase 6 SCI Experimental Extensions (E1-E6: 7,870 jobs + 4 exact n=4 maps; 55,279 independently audited unique Pareto solutions; 0 failures)",
+  "git_included": [
+    "experiments/phase6/*.py",
+    "results/phase6_sci_extensions/{protocols,audit,statistics,tables,figures}/",
+    "results/phase6_sci_extensions/encoding_comparison/exact_small_scale.json",
+    "results/phase6_sci_extensions/external_reference/external_reference_summary.json",
+    "paper/research_preparation/*"
+  ],
+  "release_attachment": {
+    "filename": "phase6_sci_extensions_raw_jobs.zip",
+    "files_inside": 15740,
+    "size_bytes": 68185598,
+    "sha256": "07848d0336551b57ff78e8957ae528da58d5644ec7a697308f62b3e69fcc7d20",
+    "restore_target": "Extract at repository root to restore all 7,870 atomic .json.gz jobs and .sha256.json sidecars"
+  }
+}

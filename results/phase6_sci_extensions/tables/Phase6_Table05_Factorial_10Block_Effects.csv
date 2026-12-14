@@ -1,0 +1,15 @@
+﻿metric,mechanism,order,mean_effect,blk_ci_lo,blk_ci_hi,map_p_holm,blk_p_holm,blk_r,robust_sig_05
+hv,heuristic,1,0.1502,0.1271,0.1757,1.116e-05,0.013672,1.0,True
+hv,local,1,-0.0087,-0.022,0.0044,0.4856,0.257812,-0.673,False
+hv,smoothing,1,0.1503,0.1176,0.1875,2.859e-06,0.013672,1.0,True
+hv,heuristic:local,2,0.0116,-0.0148,0.0398,1,0.826172,0.418,False
+hv,heuristic:smoothing,2,0.1327,0.1056,0.1602,5.488e-08,0.013672,1.0,True
+hv,local:smoothing,2,0.0067,-0.0212,0.034,1,0.984375,0.273,False
+hv,heuristic:local:smoothing,3,-0.0178,-0.0754,0.0365,0.7273,0.984375,-0.236,False
+igd,heuristic,1,-0.1013,-0.1204,-0.0831,1.365e-06,0.013672,-1.0,True
+igd,local,1,0.0101,-0.0013,0.0218,0.08579,0.015625,0.964,False
+igd,smoothing,1,0.0049,-0.0173,0.0272,1,1.000000,0.127,False
+igd,heuristic:local,2,-0.0171,-0.0425,0.0073,0.9698,0.013672,-1.0,False
+igd,heuristic:smoothing,2,-0.0862,-0.1115,-0.0613,8.406e-08,0.013672,-1.0,True
+igd,local:smoothing,2,0.0008,-0.0242,0.0261,1,1.000000,-0.018,False
+igd,heuristic:local:smoothing,3,0.0015,-0.0472,0.0502,1,1.000000,-0.055,False
